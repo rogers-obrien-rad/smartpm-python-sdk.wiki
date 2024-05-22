@@ -30,7 +30,30 @@ An example response from this endpoint is shown below and more detail is provide
 ```
 
 #### `metrics`
-The `metrics` key contains a list of schedule quality metrics which are described in some detail in the API Documentation [here](https://developers.smartpmtech.com/#operation/get-schedule-quality). 
+The `metrics` key contains a list of schedule quality metrics which are described in some detail in the API Documentation [here](https://developers.smartpmtech.com/#operation/get-schedule-quality). Below are tables for each of the `.json` structures within the list of `metrics`. These metrics are also displayed on the schedule quality page in tiles (see example below):
+
+![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/3fa943c5-5484-41ee-ba6c-769adcd8c610)
+
+##### BACKDATED ACTIVITIES
+| Variable | Type | Example | Relationship to Frontend | Screenshot |
+| --- | --- | --- | --- | :-: |
+| `name` | `str` | "BACKDATED_ACTIVITIES" | Information regarding back-dated activities | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/b53f2d47-5f64-4416-b6a0-8b692421a20f) | 
+| `message` | `str` | "Activities that are backdated are those activities where the initial start date falls before the previous schedules data date." | Tooltip message | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/0eb93627-b2e7-4373-97d9-7bdc7a788a17) |
+| `value` | `int` | 0 | _Number_ of backdated activities | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/4e090f06-555c-4868-b463-68ea13f1be68) |
+| `normalizedValue` | `float` | 0.0392156862745098 | _Percent_ of activities that are backdated | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/6f0422a8-9b9f-4879-94ca-b00c18645048) |
+| `impact` | `float` | null | Numerical impact on the schedule quality score | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/0eff712f-5625-431e-a9a3-98158fbd8ed1) |
+| `indicator` | `str` | null | Color and direction (add or subtract) of the value | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/0eff712f-5625-431e-a9a3-98158fbd8ed1) |
+
+##### CRITICAL_PATH_PERCENT
+| Variable | Type | Example | Relationship to Frontend | Screenshot |
+| --- | --- | --- | --- | :-: |
+| `name` | `str` | "CRITICAL_PATH_PERCENT" | Metrics related to the activities on the critical path | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/97a99da2-2d75-4868-82bb-a257fb86bae9) | 
+| `message` | `str` | "A schedule with too few activities on the critical path is a sign that the schedule does not contain enough detail and/or accurately reflect the true critical path of the job. Similarly, a schedule with a high percentage of activities on the critical path indicates either too little detail or a higher likelihood of the project being in a compressed state." | Tooltip message | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/0eb93627-b2e7-4373-97d9-7bdc7a788a17) |
+| `value` | `int` | 6 | _Number_ of activities on the critical path | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/d8bbb3b5-9b77-419b-97a9-647e85da1e5f) |
+| `normalizedValue` | `float` | 0.0392156862745098 | Percent of activities on the critical path | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/eb9ce79e-8e0a-4b8a-ad51-6b9e35e0460b) |
+| `impact` | `float` | 5.0 | Numerical impact on the schedule quality score | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/acfd70ce-cf64-48d7-a5f6-699bfa874758) |
+| `indicator` | `str` | "GOOD" | Color and direction (add or subtract) of the value | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/acfd70ce-cf64-48d7-a5f6-699bfa874758) |
+
 
 #### `grade`
 
@@ -42,8 +65,6 @@ The `metrics` key contains a list of schedule quality metrics which are describe
 
 <hr>
 </details>
-
-
 
 ## Resources
 * [API Documentation](https://developers.smartpmtech.com/#operation/get-schedule-quality)
