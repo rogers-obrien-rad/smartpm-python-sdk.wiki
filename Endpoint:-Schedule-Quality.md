@@ -66,6 +66,34 @@ The `metrics` key contains a list of schedule quality metrics which are describe
 <hr>
 </details>
 
+## GET: Schedule Compression
+_Retrieve the schedule compression for a particular schedule_
+
+<details><summary>See More</summary>
+<hr>
+
+### Response
+An example response from this endpoint is shown below and more detail is provided below regarding each key-value pair.
+
+```json
+{
+    "dataDate": "2024-05-02T00:00:00Z",
+    "scheduleCompression": 1.9558823529411764,
+    "scheduleCompressionIndex": 96,
+    "indicator": "BAD"
+}
+```
+
+| Variable | Type | Example | Relationship to Frontend | Screenshot |
+| --- | --- | --- | --- | :-: |
+| `dataDate` | `datetime` as `str` | "2024-05-02T00:00:00Z" | Date the schedule was updated | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/8f66f849-ebc7-4bfe-9452-1137c0101e5b) |
+| `scheduleCompression` | `float` | 1.9558823529411764 | Compression value - decimal point used as index if value between 1 and 2 | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/eeb2e853-a0e3-4994-826d-9dc5d82173cb) |
+| `scheduleCompressionIndex` | `int` | 96 | Decimal point as percent from `scheduleCompression` value up to 100% (if compression is 2) | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/8f66f849-ebc7-4bfe-9452-1137c0101e5b) |
+| `indicator` | `str` | "BAD" | Quality indicator - likely used for color on frontend | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/47629e33-ce97-4b9f-8a0f-a786d2216e54) |
+
+<hr>
+</details>
+
 ## Resources
 * [API Documentation](https://developers.smartpmtech.com/#operation/get-schedule-quality)
 * [SDK Wrapper]()
