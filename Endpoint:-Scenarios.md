@@ -58,6 +58,56 @@ An example response from this endpoint is shown below and more detail is provide
 <hr>
 </details>
 
+## GET: Scenario Details
+_Retrieve details for a specific scenario on a project_
+
+<details><summary>See More</summary>
+<hr>
+
+### Response
+An example response from this endpoint is shown below and more detail is provided below regarding the key-value pairs.
+
+```json
+{
+    "id": 307,
+    "modelId": 91,
+    "name": "SUBSTANTIAL COMPLETION / TCO",
+    "description": "Auto-generated from import, tracking to SUBSTANTIAL COMPLETION / TCO (CMS.1100)",
+    "dataDate": "2024-05-02",
+    "scenarioType": "PARTIAL",
+    "activityId": 120127,
+    "plannedPercentComplete": 95.95141700404858,
+    "actualPercentComplete": 86.89396709134054,
+    "forecastedCompletion": "2024-07-10",
+    "scheduledCompletion": "2024-07-02",
+    "scheduleCompression": 2.0,
+    "scheduleQualityGrade": "B",
+    "criticalPathDelay": 228,
+    "endDateVariance": 11,
+    "futureRecovery": 217,
+    "health": 64,
+    "schedulePerformanceIndex": 0.8969045257903977,
+    "baselineEndDate": "2024-06-21",
+    "contractualEndDate": null
+}
+```
+
+| Variable | Type | Example | Relationship to Frontend | Screenshot |
+| --- | --- | --- | --- | :-: |
+| `id` | `int` | 307 | Numeric identifier for the scenario | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/76cd251a-950f-4535-9d6c-cef595239a0d) | 
+| `modelId` | `int` | 91 | Numeric identifier for a collection of schedules used for an analysis - see [here](https://help.smartpmtech.com/modeling-scenarios) | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/bd9a0a55-ee31-4670-983d-61caca298639) |
+| `name` | `str` | "SUBSTANTIAL COMPLETION / TCO" | Name of the scenario - typically based on the selected activity from schedule | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/479779a4-d5aa-41bb-b1a9-b556c54c1e3c) |
+| `description` | `str` | "Auto-generated from import, tracking to SUBSTANTIAL COMPLETION / TCO (CMS.1100)" | Description of scenario set when creating | |
+| `dataDate` | `datetime` as `str` | "2024-05-02" | Last date a schedule was uploaded to the project/model | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/813fc92d-bda5-4fd5-ac56-d58a56a01048) |
+| `scenarioType` | `str` (enum) | "PARTIAL" or "COMPLETE" | "PARTIAL" indicates that the scenario is tracking to an activity while "COMPLETE" tracks to end of schedule |  |
+| `activityId` | `int` | 110868 | ID of activity the scenario is tracking to - will be `null` if `scenarioType` == "COMPLETE" | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/dd2aafa0-ff4b-4cdb-8f0f-8432a0f9919a) |
+| `plannedPercentComplete` | `float` | 95.95141700404858 | Percentage of the scenario that should be completed | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/2b444337-236e-4606-a852-7472603fbf2d) |
+| `actualPercentComplete` | `float` | 86.89396709134054 | Percentage of the scenario that has been completed | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/30679f88-6220-476a-8eb2-bc2e01168f89) |
+| `forecastedCompletion` | `datetime` as `str` | "2024-07-10" | SmartPM's predicted scenario completion | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/3fd63f83-acef-4384-a843-04783ac8410c) |
+
+<hr>
+</details>
+
 ## Resources
 * [API Documentation](https://developers.smartpmtech.com/#tag/Scenario)
 * [SDK Wrapper]()
