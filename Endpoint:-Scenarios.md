@@ -104,6 +104,16 @@ An example response from this endpoint is shown below and more detail is provide
 | `plannedPercentComplete` | `float` | 95.95141700404858 | Percentage of the scenario that should be completed | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/2b444337-236e-4606-a852-7472603fbf2d) |
 | `actualPercentComplete` | `float` | 86.89396709134054 | Percentage of the scenario that has been completed | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/30679f88-6220-476a-8eb2-bc2e01168f89) |
 | `forecastedCompletion` | `datetime` as `str` | "2024-07-10" | SmartPM's predicted scenario completion | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/3fd63f83-acef-4384-a843-04783ac8410c) |
+| `scheduledCompletion` | `datetime` as `str` | "2024-07-02" | The end date of the most recent schedule in the primary/default scenario | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/05974958-305e-4d33-b066-1c6c0f9c9f27) |
+| `scheduleCompression` | `float` | 2.0 | Effort required on an average day to meet scheduled completion compared to the baseline. `value - 1` provides the compression percentage. | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/93cae9ef-e564-4681-ae8e-9c9d645d6998) |
+| `scheduleQualityGrade` | `str` | "B" | Letter grade assigned to the scenario schedule quality | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/95af1166-68b9-405b-a08c-a60c16795f0f) |
+| `criticalPathDelay` | `int` | 228 | Number of calendar days of delay due to activities on the critical path | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/360ffe4d-9210-43e5-9325-d4c3f47e73d3) |
+| `endDateVariance` | `int` | 11 | Difference between baseline end date and current end date or `criticalPathDelay` minus `futureRecovery` | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/20be2d1a-7aa1-46b3-9cfa-3b8dd7c9ce06) |
+| `futureRecovery` | `int` | 217 | Calendar days that have been made up due to schedule changes | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/e7d90832-3b1b-41ca-a7a4-b6a22abd9734) |
+| `health` | `int` | 64 | Dynamic, weighted calculation based on SPI, delay, acceleration, compression, quality, etc. | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/c34c70a9-ed51-4165-a06b-1577261c2c86) |
+| `schedulePerformanceIndex` | `float` | 0.8969045257903977 | Actual rate of progress achieved to date compared to the plan or `actualPercentComplete` divided by `plannedPercentComplete` | ![image](https://github.com/rogers-obrien-rad/smartpm-python-sdk/assets/33231914/ee4208c6-d6bb-4c4b-9d93-36eee6b0f9b4) |
+| `baselineEndDate` | `datetime` as `str` | "2024-06-21" | The date of the last activity in the primary scenario of the very first schedule in your project that you are measuring to |  |
+| `contractualEndDate` | `datetime` as `str` | `null` | The contract end date as entered by the user when creating a scenario | |
 
 <hr>
 </details>
